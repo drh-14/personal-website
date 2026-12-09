@@ -16,7 +16,7 @@
   function animate(element, opacity, duration) {
     if (!element || element.contains(document.activeElement)) return;
     const animation = element.animate(
-      [{ opacity, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      [{ opacity }, { opacity: 1 }],
       { duration, easing: 'ease-out' }
     );
     active.set(element, animation);

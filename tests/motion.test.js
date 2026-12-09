@@ -18,10 +18,10 @@ function setup(options = {}) {
 }
 {
   const s = setup(); assert.equal(s.animations.length, 1); assert.equal(s.animations[0].element, s.hero);
-  assert.equal(s.animations[0].animation.frames[0].opacity, 0.85); assert.equal(s.animations[0].animation.frames[0].transform, 'translateY(8px)'); assert.equal(s.animations[0].animation.timing.duration, 1800); assert.equal(s.animations[0].animation.timing.easing, 'ease-out');
+  assert.deepEqual(JSON.parse(JSON.stringify(s.animations[0].animation.frames)), [{opacity: 0.85}, {opacity: 1}]); assert.equal(s.animations[0].animation.timing.duration, 1800); assert.equal(s.animations[0].animation.timing.easing, 'ease-out');
   assert(!s.observed.has(s.visible)); assert(s.observed.has(s.below));
   s.observer.callback([{target: s.below, isIntersecting: false}]); assert.equal(s.animations.length, 1);
-  s.observer.callback([{target: s.below, isIntersecting: true}]); assert.equal(s.animations.length, 2); assert.equal(s.animations[1].animation.frames[0].opacity, 0.9); assert.equal(s.animations[1].animation.frames[0].transform, 'translateY(8px)'); assert.equal(s.animations[1].animation.timing.duration, 600); assert.equal(s.animations[1].animation.timing.easing, 'ease-out'); assert(!s.observed.has(s.below));
+  s.observer.callback([{target: s.below, isIntersecting: true}]); assert.equal(s.animations.length, 2); assert.deepEqual(JSON.parse(JSON.stringify(s.animations[1].animation.frames)), [{opacity: 0.9}, {opacity: 1}]); assert.equal(s.animations[1].animation.timing.duration, 600); assert.equal(s.animations[1].animation.timing.easing, 'ease-out'); assert(!s.observed.has(s.below));
   s.observer.callback([{target: s.below, isIntersecting: true}]); assert.equal(s.animations.length, 2);
 }
 { const s = setup({reduced: true}); assert.equal(s.animations.length, 0); assert.equal(s.observed.size, 0); }
