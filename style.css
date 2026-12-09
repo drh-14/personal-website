@@ -1,11 +1,11 @@
-:root { color-scheme: light; --background: #ffffff; --ink: var(--foreground, #20252b); --soft: var(--muted-foreground, #626b75); --line: var(--border, #d9dee3); --link: var(--primary, #315e83); --panel: var(--muted, #f2f4f6); --panel-text: var(--muted-foreground, #626b75); }
+:root { color-scheme: light; --background: #ffffff; --ink: #20252b; --soft: #626b75; --line: #d9dee3; --link: #315e83; --panel: #f2f4f6; }
 @media (prefers-color-scheme: dark) {
-:root:not([data-theme]) { color-scheme: dark; --background: #171c22; --ink: #edf1f5; --soft: #b4bec9; --line: #3a4652; --link: #9dcaf1; --panel: #242e38; --panel-text: #b4bec9; }
+:root:not([data-theme]) { color-scheme: dark; --background: #171c22; --ink: #edf1f5; --soft: #b4bec9; --line: #3a4652; --link: #9dcaf1; --panel: #242e38; }
 }
-:root[data-theme="dark"] { color-scheme: dark; --background: #171c22; --ink: #edf1f5; --soft: #b4bec9; --line: #3a4652; --link: #9dcaf1; --panel: #242e38; --panel-text: #b4bec9; }
+:root[data-theme="dark"] { color-scheme: dark; --background: #171c22; --ink: #edf1f5; --soft: #b4bec9; --line: #3a4652; --link: #9dcaf1; --panel: #242e38; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--background); color: var(--ink); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--background); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 a:hover { color: var(--link); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
@@ -20,7 +20,6 @@ nav a { text-decoration: none; }
 .theme-toggle .sun-icon, :root[data-theme="dark"] .theme-toggle .moon-icon { display: none; }
 :root[data-theme="dark"] .theme-toggle .sun-icon { display: block; }
 .hero { padding: 35px 0 58px; }
-.kicker { color: var(--soft); font-size: 13px; font-weight: 600; margin: 0 0 13px; }
 h1 { margin: 0; font-size: clamp(38px, 7vw, 55px); line-height: 1.1; letter-spacing: -.045em; }
 .intro { max-width: 610px; margin: 20px 0 0; font-size: clamp(18px, 2.6vw, 21px); line-height: 1.55; color: var(--soft); }
 section { padding: 38px 0 42px; border-top: 1px solid var(--line); }

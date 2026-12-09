@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_PDF = Path('/Users/darrenh/.t3/userdata/attachments/2ab24c59-b9de-4210-a8cb-f9043a409887-ece8181f-4aab-4063-a8b4-e8431e017ee7-pdf.pdf')
+ORIGINAL_PDF_SHA256 = '78a14f825e035fc4bcae104f735acec7667bca99063729eeb197097eab4243d8'
 
 class Page(HTMLParser):
     def __init__(self):
@@ -33,7 +33,6 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(resume.get('target'), '_blank'); self.assertIn('noopener', resume.get('rel', '')); self.assertIn('new tab', resume.get('aria-label', ''))
         self.assertTrue(any(t == 'button' and 'hidden' in a and a.get('aria-label') for t, a in self.page.tags))
     def test_pdf_identity(self):
-        self.assertTrue(SOURCE_PDF.exists(), 'Original PDF is unavailable for identity verification')
-        self.assertEqual(hashlib.sha256(SOURCE_PDF.read_bytes()).digest(), hashlib.sha256((ROOT / 'assets/resume.pdf').read_bytes()).digest())
+        self.assertEqual(hashlib.sha256((ROOT / 'assets/resume.pdf').read_bytes()).hexdigest(), ORIGINAL_PDF_SHA256)
 
 if __name__ == '__main__': unittest.main()
