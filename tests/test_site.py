@@ -1,4 +1,5 @@
 import hashlib
+import re
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -32,6 +33,21 @@ class SiteTests(unittest.TestCase):
         resume = next(a for a in links if a.get('href') == 'assets/resume.pdf')
         self.assertEqual(resume.get('target'), '_blank'); self.assertIn('noopener', resume.get('rel', '')); self.assertIn('new tab', resume.get('aria-label', ''))
         self.assertTrue(any(t == 'button' and 'hidden' in a and a.get('aria-label') for t, a in self.page.tags))
+    def test_contact_target_and_icon_sizes(self):
+        css = (ROOT / 'style.css').read_text()
+        def declarations(selector):
+            match = re.search(re.escape(selector) + r'\s*\{([^}]*)\}', css)
+            self.assertIsNotNone(match, selector)
+            return dict(re.findall(r'([\w-]+)\s*:\s*([^;]+)', match.group(1)))
+        links = declarations('.contact-links a')
+        icons = declarations('.contact-links svg')
+        self.assertEqual(links.get('min-width', '').strip(), '44px')
+        self.assertEqual(links.get('min-height', '').strip(), '44px')
+        self.assertEqual(icons.get('width', '').strip(), '24px')
+        self.assertEqual(icons.get('height', '').strip(), '24px')
+        self.assertEqual(declarations('.contact-links').get('flex-wrap', '').strip(), 'wrap')
+        self.assertIn('darrenh1134@gmail.com', self.text)
+
     def test_pdf_identity(self):
         self.assertEqual(hashlib.sha256((ROOT / 'assets/resume.pdf').read_bytes()).hexdigest(), ORIGINAL_PDF_SHA256)
 
