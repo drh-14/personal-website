@@ -1,0 +1,6 @@
+schema: spec-driven
+
+context: |
+  This is a static personal website. Preserve its established presentation and
+  interactions when updating copy. Repository changes follow the user's
+  OpenSpec, test-first, verification, and draft-publication requirements.
