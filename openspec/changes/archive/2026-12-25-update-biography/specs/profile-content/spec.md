@@ -6,7 +6,7 @@ Present Darren's supplied professional background and graduation date while pres
 
 ### Requirement: About Me biography
 
-The website SHALL replace the About Me placeholder with the following copy in reading order. Paragraph grouping MAY use the existing presentation conventions; typographic apostrophes and whitespace MAY vary without changing wording.
+The website SHALL replace the About Me placeholder with the following copy in exactly four paragraphs, one for each block below, in reading order. Typographic apostrophes and whitespace MAY vary without changing wording.
 
 > I’m Darren, a recent graduate of Stony Brook University, where I studied computer science and applied mathematics and statistics. During my time there, I got into software engineering through a brief involvement in web development at school and a few hackathons.
 >
@@ -19,7 +19,7 @@ The website SHALL replace the About Me placeholder with the following copy in re
 #### Scenario: Visitor reads About Me
 
 - **WHEN** a visitor reads the About Me section
-- **THEN** the section presents the specified biography in reading order
+- **THEN** the section presents the specified biography in exactly four paragraphs in reading order
 - **AND** the placeholder “Your biography goes here” and its instruction to add paragraphs are absent
 
 ### Requirement: Completed graduation date

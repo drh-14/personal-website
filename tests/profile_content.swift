@@ -9,6 +9,7 @@ final class ProfileContent: NSObject, WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         view.evaluateJavaScript("""
             ({
+                hero: document.querySelector('.hero h1').innerText,
                 biography: [...document.querySelectorAll('#about p')].map(p => p.innerText),
                 education: {
                     school: document.querySelector('#education h3').innerText,

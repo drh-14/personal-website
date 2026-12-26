@@ -41,7 +41,9 @@ class SiteTests(unittest.TestCase):
             'This winter, I’m returning to AWS as a full-time software engineer based in NYC, rejoining Amazon Connect. I’m interested in how AI agents can contribute to this space and how advances in AI are opening up new business challenges and solutions across different fields.',
             'Feel free to connect with me on LinkedIn or shoot me an email!',
         ]
-        self.assertEqual(self.rendered_profile()['biography'], expected)
+        profile = self.rendered_profile()
+        self.assertEqual(profile['hero'], 'Hi, I’m Darren')
+        self.assertEqual(profile['biography'], expected)
 
     def test_rendered_completed_education(self):
         self.assertEqual(self.rendered_profile()['education'], {
@@ -52,7 +54,7 @@ class SiteTests(unittest.TestCase):
 
     def test_content_and_landmarks(self):
         self.assertEqual(''.join(self.page.intro).strip(), 'A new software engineer.')
-        for value in ['Hi, I’m Darren', 'About Me', 'Incoming Software Development Engineer', 'Starting Feb 2027', 'Software Development Engineer Intern', 'May – Aug 2026', 'Amazon Web Services, Amazon Connect', 'Contact Lens', 'Stony Brook University', 'Computer Science and Applied Mathematics', 'Dec 2026']:
+        for value in ['About Me', 'Incoming Software Development Engineer', 'Starting Feb 2027', 'Software Development Engineer Intern', 'May – Aug 2026', 'Amazon Web Services, Amazon Connect', 'Contact Lens', 'Stony Brook University', 'Computer Science and Applied Mathematics']:
             self.assertIn(value, self.text)
         for tag in ['main', 'nav', 'header', 'footer']:
             self.assertTrue(any(t == tag for t, _ in self.page.tags), tag)
