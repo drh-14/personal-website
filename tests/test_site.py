@@ -27,9 +27,32 @@ class SiteTests(unittest.TestCase):
     def setUpClass(cls):
         cls.page = Page(); cls.page.feed((ROOT / 'index.html').read_text())
         cls.text = ' '.join(cls.page.text)
+    def rendered_profile(self):
+        swift = shutil.which('swift')
+        if swift is None: self.fail('swift is required for rendered profile content checks')
+        result = subprocess.run([swift, str(ROOT / 'tests/profile_content.swift'), str(ROOT / 'index.html')], capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return json.loads(result.stdout)
+
+    def test_rendered_biography(self):
+        expected = [
+            'I’m Darren, a recent graduate of Stony Brook University, where I studied computer science and applied mathematics and statistics. During my time there, I got into software engineering through a brief involvement in web development at school and a few hackathons.',
+            'Last summer, I interned at AWS on the Amazon Connect team, working on a contact center as a service. I developed an interactive chat interface for creating rules that trigger contact center actions based on events such as specific words being spoken or sentiment detected through semantic analysis.',
+            'This winter, I’m returning to AWS as a full-time software engineer based in NYC, rejoining Amazon Connect. I’m interested in how AI agents can contribute to this space and how advances in AI are opening up new business challenges and solutions across different fields.',
+            'Feel free to connect with me on LinkedIn or shoot me an email!',
+        ]
+        self.assertEqual(self.rendered_profile()['biography'], expected)
+
+    def test_rendered_completed_education(self):
+        self.assertEqual(self.rendered_profile()['education'], {
+            'school': 'Stony Brook University',
+            'degree': 'BS in Computer Science and Applied Mathematics',
+            'date': 'Dec 2026',
+        })
+
     def test_content_and_landmarks(self):
         self.assertEqual(''.join(self.page.intro).strip(), 'A new software engineer.')
-        for value in ['Hi, I’m Darren.', 'About Me', 'biography', 'Incoming Software Development Engineer', 'Starting Feb 2027', 'Software Development Engineer Intern', 'May – Aug 2026', 'Amazon Web Services, Amazon Connect', 'Contact Lens', 'Stony Brook University', 'Computer Science and Applied Mathematics', 'Expected Dec 2026']:
+        for value in ['Hi, I’m Darren', 'About Me', 'Incoming Software Development Engineer', 'Starting Feb 2027', 'Software Development Engineer Intern', 'May – Aug 2026', 'Amazon Web Services, Amazon Connect', 'Contact Lens', 'Stony Brook University', 'Computer Science and Applied Mathematics', 'Dec 2026']:
             self.assertIn(value, self.text)
         for tag in ['main', 'nav', 'header', 'footer']:
             self.assertTrue(any(t == tag for t, _ in self.page.tags), tag)
