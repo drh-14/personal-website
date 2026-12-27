@@ -9,6 +9,7 @@ final class ProfileContent: NSObject, WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         view.evaluateJavaScript("""
             ({
+                layout: { container: document.querySelector('#about > div').getBoundingClientRect().width, paragraphs: [...document.querySelectorAll('#about p')].map(p => p.getBoundingClientRect().width), experience: document.querySelector('#experience .description').getBoundingClientRect().width, overflow: document.documentElement.scrollWidth > innerWidth },
                 hero: document.querySelector('.hero h1').innerText,
                 biography: [...document.querySelectorAll('#about p')].map(p => p.innerText),
                 education: {

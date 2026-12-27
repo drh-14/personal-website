@@ -39,3 +39,5 @@ footer { border-top: 1px solid var(--line); padding: 23px 0 35px; color: var(--s
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) .theme-toggle .moon-icon { display: none; } :root:not([data-theme]) .theme-toggle .sun-icon { display: block; } }
 
 .about-copy { margin-top: 0; }
+
+#about .description { max-width: none; }

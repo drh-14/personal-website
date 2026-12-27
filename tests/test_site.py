@@ -45,6 +45,14 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(profile['hero'], 'Hi, I’m Darren')
         self.assertEqual(profile['biography'], expected)
 
+    def test_about_fills_content_width(self):
+        layout = self.rendered_profile()['layout']
+        self.assertEqual(len(layout['paragraphs']), 4)
+        for width in layout['paragraphs']:
+            self.assertAlmostEqual(width, layout['container'])
+        self.assertAlmostEqual(layout['experience'], 550)
+        self.assertFalse(layout['overflow'])
+
     def test_rendered_completed_education(self):
         self.assertEqual(self.rendered_profile()['education'], {
             'school': 'Stony Brook University',
